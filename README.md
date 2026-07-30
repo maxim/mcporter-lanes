@@ -10,7 +10,25 @@ I made this because I wanted to use `safari-mcp` across multiple Pi sessions and
 pi install npm:mcporter-lanes
 ```
 
-Restart Pi after installing. That's it — there is no configuration.
+Restart Pi after installing. The extension itself has no configuration.
+
+## MCPorter setup
+
+Configure each MCP server you want isolated with `"lifecycle": "keep-alive"`, and set a daemon idle timeout:
+
+```jsonc
+{
+  "daemonIdleTimeoutMs": 300000,
+  "mcpServers": {
+    "your-server": {
+      // Keep the rest of the server's configuration here.
+      "lifecycle": "keep-alive"
+    }
+  }
+}
+```
+
+Without keep-alive, MCPorter does not use its persistent daemon, so there is nothing for this extension to isolate. The idle timeout lets abandoned session daemons shut down; the example uses five minutes.
 
 The extension supports macOS and Linux. It deliberately blocks Bash calls if it cannot verify that Pi's local built-in Bash tool is active or cannot create a private runtime directory.
 
