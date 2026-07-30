@@ -1,0 +1,55 @@
+{
+  "name": "mcporter-lanes",
+  "version": "0.1.0",
+  "description": "Give every Pi session a private MCPorter daemon lane.",
+  "type": "module",
+  "files": [
+    "CHANGELOG.md",
+    "core.ts",
+    "handler.ts",
+    "index.ts"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test core.test.mts handler.test.mts",
+    "check": "npm run typecheck && npm test",
+    "prepublishOnly": "npm run check"
+  },
+  "keywords": [
+    "pi-package",
+    "pi",
+    "mcporter",
+    "mcp",
+    "model-context-protocol",
+    "coding-agent"
+  ],
+  "author": "Max Chernyak <hello@max.engineer> (https://max.engineer)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maxim/mcporter-lanes.git"
+  },
+  "homepage": "https://github.com/maxim/mcporter-lanes#readme",
+  "bugs": {
+    "url": "https://github.com/maxim/mcporter-lanes/issues"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^0.83.0",
+    "@types/node": "^24.12.0",
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}
